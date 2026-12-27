@@ -9,15 +9,18 @@ function nox=ndf(file,nox,field)
 % signal=ndf('')                % dialog
 % pressure=ndf('Pressure.ndf') 
 % load data
-% datestr(pressure.start)
-% datestr(pressure.end)
+% datestr(pressure.start,'yyyy-mm-dd HH:MM:SS.FFF')
+% datestr(pressure.end,'yyyy-mm-dd HH:MM:SS.FFF')
 %
-% Plotting. Notice that data can contain multiple blocks. Handling of
-% blocks is changed 2024-04-05. 
+% Each block has its own sample times. Plot blocks separately to keep gaps.
 %
-% plot(pressure.t,pressure.data);
-% ylabel([label ' (uV)'])
-% datetick('x','HH.MM.SS','keeplimits')  
+% figure
+% hold on
+% for k=1:numel(pressure.t)
+%     plot(pressure.t{k},pressure.data{k});
+% end
+% hold off
+% datetick('x','HH:MM:SS.FFF','keeplimits')
 %
 % 2) Writing ndf. Provide complete .header_uint16 or .header or needed fields.
 %
